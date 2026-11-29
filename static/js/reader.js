@@ -25,9 +25,15 @@
     function getSaved() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
     function setSaved(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { toast('Saving is turned off in this browser.'); } }
     function isSaved(id) { return getSaved().some(function (s) { return String(s.id) === String(id); }); }
+    /* the badge counts only stories saved since the list was last opened */
+    var SEEN = 'cd_saved_seen';
+    function getSeen() { try { return JSON.parse(localStorage.getItem(SEEN)) || []; } catch (e) { return []; } }
+    function markSeen() { try { localStorage.setItem(SEEN, JSON.stringify(getSaved().map(function (s) { return String(s.id); }))); } catch (e) { } }
     function renderSaved() {
         var list = getSaved();
-        $$('[data-saved-count]').forEach(function (c) { c.textContent = list.length; c.hidden = !list.length; });
+        var seen = getSeen();
+        var fresh = list.filter(function (s) { return seen.indexOf(String(s.id)) < 0; }).length;
+        $$('[data-saved-count]').forEach(function (c) { c.textContent = fresh; c.hidden = !fresh; });
         $$('[data-saved-list]').forEach(function (box) {
             if (!list.length) { box.innerHTML = '<p class="rd-muted">' + esc(box.dataset.empty || '') + '</p>'; return; }
             box.innerHTML = list.map(function (s) {
@@ -51,6 +57,7 @@
     var drawer = $('#rd-drawer'), scrim = $('#rd-scrim');
     function drawerOpen(o) {
         drawer.classList.toggle('open', o); drawer.setAttribute('aria-hidden', !o); scrim.hidden = !o;
+        if (o) { markSeen(); renderSaved(); }
     }
 
     /* ---------------- reactions ---------------- */

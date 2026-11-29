@@ -19,7 +19,6 @@
             <h2><a href="{{ url_for('reader_article', post_id=lead.id) }}">{{ lead.title }}</a></h2>
             <p class="tb-ex">{{ lead.content|excerpt(200) }}</p>
             <p class="tb-meta">{{ lead.author }} <span class="dot">•</span> {{ lead.created_at|ago }}</p>
-            <a class="tb-read" href="{{ url_for('reader_article', post_id=lead.id) }}">Read story &rarr;</a>
         </div>
     </article>
 

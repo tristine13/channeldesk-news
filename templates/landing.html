@@ -77,7 +77,6 @@
                     <p class="lp-by"><strong>By {{ p.author }}</strong>{% if p.position %} <span class="dot">•</span> {{ p.position }}{% endif %}</p>
                     <p class="lp-ex">{{ p.content|excerpt(280) }}</p>
                     <p class="lp-meta">{{ p.created_at|ago }} <span class="dot">•</span> {{ p.minutes }} min read</p>
-                    <a class="lp-read" href="{{ url_for('reader_article', post_id=p.id) }}">Read story &rarr;</a>
                 </div>
                 {% endfor %}
             </div>

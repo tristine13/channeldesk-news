@@ -20,7 +20,6 @@
             <h2><a href="{{ url_for('reader_article', post_id=lead.id) }}">{{ lead.title }}</a></h2>
             <p class="mg-ex">{{ lead.content|excerpt(260) }}</p>
             <p class="mg-by">By {{ lead.author }} <span class="dot">•</span> {{ lead.minutes }} min read</p>
-            <a class="mg-read" href="{{ url_for('reader_article', post_id=lead.id) }}">Read the story</a>
         </div>
     </article>
 
