@@ -8,6 +8,15 @@
         <p>Quick, sharp reads: {{ names|join(', ') }}.</p>
     </header>
 
+    <section class="tb-issues" aria-label="Tabloid issues">
+        <a class="tb-issue" href="https://bit.ly/TCTabloidVol2" target="_blank" rel="noopener">
+            <span class="tb-issue-k">Tabloid</span><span class="tb-issue-t">The Channel Tabloid Vol. 2</span><span class="tb-issue-go">Read the issue &rarr;</span>
+        </a>
+        <a class="tb-issue" href="https://bit.ly/ChanneledArrietty" target="_blank" rel="noopener">
+            <span class="tb-issue-k">Tabloid</span><span class="tb-issue-t">Channeled: Arrietty</span><span class="tb-issue-go">Read the issue &rarr;</span>
+        </a>
+    </section>
+
     {% if works %}
     {% set lead = works[0] %}
     <article class="tb-lead">
